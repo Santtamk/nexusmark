@@ -1,0 +1,115 @@
+/* ==========================================================================
+   NexusMark — Minimalist Book Paper Design System
+   ========================================================================== */
+
+:root {
+  /* Color Palette - Book Paper Light Theme */
+  --bg-dark: #fbfaf8; /* Warm off-white */
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #fefefe;
+
+  /* Borders & Shadows */
+  --glass-border: #e2dfd8;
+  --glass-border-active: #c5c1b8;
+  --glass-backdrop: none;
+
+  /* Accents - Monochrome */
+  --primary-accent: #111111;
+  --primary-hover: #333333;
+  
+  --grad-primary: #111111;
+  
+  /* Text Colors */
+  --text-main: #111111;
+  --text-muted: #555555;
+  --text-dim: #777777;
+  --text-bright: #000000;
+
+  /* Status & Badges - Grayscale */
+  --badge-vector-bg: #f0ede6;
+  --badge-vector-border: #e2dfd8;
+  --badge-vector-text: #111111;
+
+  --badge-match-high: #111111;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Layout Spacing */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 8px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+  --shadow-lg: 0 12px 32px rgba(0,0,0,0.12);
+}
+
+/* Reset & Global Standards */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  background: var(--bg-dark);
+}
+
+.ambient-glow {
+  display: none;
+}
+
+.app-container {
+  max-width: 1024px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Screen reader utility */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d4;
+  border-radius: var(--radius-full);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b5b5b5;
+}

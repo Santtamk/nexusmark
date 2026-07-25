@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusMark</title>
+  
+  <!-- Minimal Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS Files -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div id="app" class="app-container">
+    
+    <!-- Minimal Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="logo-text">
+          <span class="brand-title">NexusMark.</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <button id="searchTriggerBtn" class="search-trigger-bar" aria-label="Search">
+          <span class="search-placeholder-text">Search bookmarks...</span>
+          <div class="kbd-shortcut">
+            <kbd>Cmd</kbd> + <kbd>K</kbd>
+          </div>
+        </button>
+      </div>
+
+      <div class="header-right">
+        <button id="addBookmarkBtn" class="btn btn-primary">Add Bookmark</button>
+      </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <section class="hero-section">
+        <div class="hero-text">
+          <h1>Library</h1>
+          <p>Semantic search over your saved links.</p>
+        </div>
+        
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span id="totalBookmarksCount" class="stat-value">0</span>
+            <span class="stat-label">Items</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Tabs -->
+      <nav class="categories-nav" id="categoriesNav"></nav>
+
+      <!-- Active Filters & Controls Bar -->
+      <div class="controls-bar">
+        <div class="active-filter-indicator">
+          <span class="filter-label">Viewing:</span>
+          <span id="currentFilterName" class="filter-badge">All</span>
+        </div>
+        <div class="view-options">
+          <span class="results-count" id="resultsCountText">0 bookmarks</span>
+          <div class="sort-dropdown-container">
+            <select id="sortSelect" class="custom-select">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="title-asc">Sort: A-Z</option>
+              <option value="newest">Sort: Newest</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bookmarks Grid -->
+      <section id="bookmarksGrid" class="bookmarks-grid"></section>
+    </main>
+
+    <!-- Search Modal -->
+    <div id="searchModalOverlay" class="modal-overlay hidden" role="dialog">
+      <div class="search-modal">
+        <div class="modal-search-header">
+          <input type="text" id="modalSearchInput" class="modal-search-input" placeholder="Type query..." autocomplete="off" spellcheck="false">
+          <div class="modal-status-badge" id="modalStatusBadge">
+            <span>Vector Search</span>
+          </div>
+          <button id="closeSearchModalBtn" class="close-modal-btn">ESC</button>
+        </div>
+
+        <div class="modal-query-chips" id="modalQueryChips">
+          <span class="chip-label">Suggestions:</span>
+          <button class="query-chip" data-query="generative UI code">generative UI code</button>
+          <button class="query-chip" data-query="color palette">color palette</button>
+          <button class="query-chip" data-query="API testing">API testing</button>
+          <button class="query-chip" data-query="vector database">vector DB</button>
+        </div>
+
+        <div class="modal-results-container" id="modalResultsContainer">
+          <div class="results-list" id="modalResultsList"></div>
+        </div>
+
+        <div class="modal-footer">
+          <div class="footer-hint">
+            <span>Use Arrow Keys to navigate, Enter to open, Cmd+C to copy.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Detail Drawer Modal -->
+    <div id="detailDrawerOverlay" class="drawer-overlay hidden">
+      <div class="detail-drawer">
+        <button id="closeDrawerBtn" class="close-drawer-btn">Close (X)</button>
+        <div id="drawerContent" class="drawer-content"></div>
+      </div>
+    </div>
+
+    <!-- Add Bookmark Modal -->
+    <div id="addModalOverlay" class="modal-overlay hidden">
+      <div class="simple-modal">
+        <div class="modal-title-bar">
+          <h3>New Bookmark</h3>
+          <button id="closeAddModalBtn" class="close-modal-icon">X</button>
+        </div>
+        <form id="addBookmarkForm" class="add-form">
+          <div class="form-group">
+            <label for="addTitle">Title</label>
+            <input type="text" id="addTitle" required>
+          </div>
+          <div class="form-group">
+            <label for="addUrl">URL</label>
+            <input type="url" id="addUrl" required>
+          </div>
+          <div class="form-group">
+            <label for="addCategory">Category</label>
+            <select id="addCategory" required>
+              <option value="AI & ML">AI & ML</option>
+              <option value="Web Development">Web Development</option>
+              <option value="UI/UX Design">UI/UX Design</option>
+              <option value="Productivity & Tools">Productivity & Tools</option>
+              <option value="Database & Backend">Database & Backend</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="addTags">Tags (comma separated)</label>
+            <input type="text" id="addTags">
+          </div>
+          <div class="form-group">
+            <label for="addSummary">Description</label>
+            <textarea id="addSummary" rows="3" required></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancelAddBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
